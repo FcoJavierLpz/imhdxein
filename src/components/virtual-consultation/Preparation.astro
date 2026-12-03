@@ -1,0 +1,155 @@
+---
+/**
+ * Sección 08 — Preparación previa (#preparacion). La guía de conexión solo se enlaza cuando
+ * `huli.patientGuideUrl` contiene una URL oficial; en revisión local se muestra su lugar.
+ */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+import PendingBadge from './PendingBadge.astro';
+
+interface Props {
+  patientGuideHref: string | null;
+  review: boolean;
+}
+
+const { patientGuideHref, review } = Astro.props;
+
+interface PrepItem {
+  icon: string;
+  text: string;
+  /** Ancla a la sección que lo explica. */
+  href?: string;
+}
+
+const groups: { title: string; items: PrepItem[] }[] = [
+  {
+    title: 'Tu equipo y tu espacio',
+    items: [
+      { icon: PAGE_ICONS.smartphone, text: 'Un teléfono inteligente, tableta o computadora.' },
+      { icon: PAGE_ICONS.mic, text: 'Cámara y micrófono funcionando en tu dispositivo.' },
+      { icon: PAGE_ICONS.wifi, text: 'Una conexión estable a internet.' },
+      { icon: PAGE_ICONS.doorClosed, text: 'Un espacio privado, tranquilo y con buena iluminación.' },
+    ],
+  },
+  {
+    title: 'Tu información de salud',
+    items: [
+      { icon: PAGE_ICONS.idCard, text: 'Una identificación personal.' },
+      {
+        icon: PAGE_ICONS.fileText,
+        text: 'Resultados recientes de estudios de laboratorio o gabinete, si cuentas con ellos.',
+      },
+      {
+        icon: PAGE_ICONS.pill,
+        text: 'Una lista de los medicamentos y suplementos que utilizas actualmente.',
+      },
+      {
+        icon: PAGE_ICONS.history,
+        text: 'Información sobre tus síntomas, antecedentes médicos y alergias conocidas.',
+      },
+      {
+        icon: PAGE_ICONS.thermometer,
+        text: 'Dispositivos de medición, como termómetro, baumanómetro o glucómetro, únicamente cuando tu médico lo indique.',
+      },
+    ],
+  },
+  {
+    title: 'Tus documentos',
+    items: [
+      { icon: PAGE_ICONS.lock, text: 'El aviso de privacidad revisado.', href: '#privacidad' },
+      {
+        icon: PAGE_ICONS.fileSignature,
+        text: 'El consentimiento informado para la atención médica a distancia debidamente completado.',
+        href: '#consentimiento',
+      },
+    ],
+  },
+];
+---
+
+<section
+  id="preparacion"
+  class="section-padding scroll-mt-24 bg-white lg:scroll-mt-36"
+  aria-labelledby="vc-preparacion-title"
+>
+  <div class="container-custom">
+    <div class="mx-auto mb-14 max-w-2xl text-center">
+      <h2 id="vc-preparacion-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        ¿Qué necesitas para tu consulta médica virtual?
+      </h2>
+      <p class="mt-4 leading-relaxed text-deep-600">
+        Prepararte con anticipación nos ayudará a aprovechar mejor el tiempo de tu consulta y
+        facilitará la comunicación con tu médico. Antes de tu cita, procura contar con:
+      </p>
+    </div>
+
+    <div class="grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+      {
+        groups.map((group) => (
+          <div class="border-t border-deep-200 pt-6">
+            <h3 class="font-heading text-xl font-bold text-deep-900">{group.title}</h3>
+            <ul class="mt-5 space-y-4">
+              {group.items.map((item) => (
+                <li class="flex gap-3 leading-relaxed text-deep-700">
+                  <Icon paths={item.icon} size={20} class="mt-0.5 shrink-0 text-sage-600" />
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      class="underline decoration-deep-300 underline-offset-4 hover:text-deep-900 hover:decoration-brand-600"
+                    >
+                      {item.text}
+                    </a>
+                  ) : (
+                    <span>{item.text}</span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 flex flex-col gap-6 rounded-2xl bg-deep-50 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+      <div class="flex max-w-2xl gap-4">
+        <Icon paths={PAGE_ICONS.video} size={24} class="mt-0.5 shrink-0 text-deep-500" />
+        <div class="space-y-2 leading-relaxed text-deep-600">
+          <p>
+            Te recomendamos verificar el funcionamiento de tu cámara y micrófono unos minutos antes
+            de iniciar.
+          </p>
+          <p>
+            Si tienes dificultades para conectarte, nuestro equipo podrá orientarte mediante los
+            canales de asistencia disponibles.
+          </p>
+        </div>
+      </div>
+      {
+        patientGuideHref ? (
+          <a
+            href={patientGuideHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-outline inline-flex min-h-11 shrink-0 items-center justify-center gap-2 text-base"
+          >
+            Consultar guía de conexión
+            <Icon paths={PAGE_ICONS.externalLink} size={16} strokeWidth={2} />
+            <span class="sr-only"> (se abre en una pestaña nueva)</span>
+          </a>
+        ) : (
+          review && (
+            <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+              <span
+                class="btn-outline inline-flex min-h-11 cursor-not-allowed items-center justify-center text-base opacity-60"
+                aria-disabled="true"
+              >
+                Consultar guía de conexión
+              </span>
+              <PendingBadge label="Sin guía oficial configurada: no se publica" />
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</section>

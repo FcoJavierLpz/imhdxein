@@ -1,0 +1,41 @@
+---
+/**
+ * Navegación interna compacta de /consulta-virtual. Solo HTML y CSS (sin JS de cliente):
+ * en escritorio queda fija bajo el encabezado del sitio (h-20); en móvil es una fila
+ * desplazable tras el hero, sin ocupar pantalla mientras se lee.
+ * Solo lista las secciones que realmente se renderizan.
+ */
+interface Props {
+  links: { href: string; label: string }[];
+}
+
+const { links } = Astro.props;
+---
+
+<nav
+  aria-label="Secciones de la página"
+  class="z-40 border-b border-deep-100 bg-white/95 backdrop-blur-sm lg:sticky lg:top-20"
+>
+  <div class="container-custom relative px-4">
+    <!-- Indicador de que hay más enlaces a la derecha (solo cuando la fila se desplaza). El
+         padding final del listado deja el último enlace visible fuera del degradado. -->
+    <span
+      class="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent lg:hidden"
+      aria-hidden="true"
+    ></span>
+    <ul class="-mx-4 flex gap-1 overflow-x-auto py-2 pr-12 pl-4 text-sm [scrollbar-width:none] lg:justify-center lg:pr-4 [&::-webkit-scrollbar]:hidden">
+      {
+        links.map((link) => (
+          <li class="shrink-0">
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 items-center rounded-full px-3 font-medium whitespace-nowrap text-deep-600 transition-colors hover:bg-brand-50 hover:text-deep-900"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>

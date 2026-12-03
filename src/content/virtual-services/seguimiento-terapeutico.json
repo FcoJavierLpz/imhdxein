@@ -1,0 +1,8 @@
+{
+  "title": "Seguimiento terapéutico",
+  "description": "Evaluación de la evolución del paciente, respuesta al tratamiento y ajustes de las recomendaciones médicas cuando corresponda.",
+  "icon": "ClipboardCheck",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 10
+}

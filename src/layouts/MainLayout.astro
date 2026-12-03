@@ -6,14 +6,21 @@ import Footer from '../components/Footer.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import '../styles/global.css';
 
-export type Props = ComponentProps<typeof Layout>;
+export type Props = ComponentProps<typeof Layout> & {
+  /** Mensaje del botón flotante de WhatsApp en esta página (por defecto, el general del sitio). */
+  whatsappMessage?: string | null;
+  /** Oculta el botón general «Agendar consulta» del encabezado (vista de revisión del programa). */
+  hideNavBooking?: boolean;
+};
+
+const { whatsappMessage, hideNavBooking = false, ...layoutProps } = Astro.props;
 ---
 
-<Layout {...Astro.props}>
+<Layout {...layoutProps}>
   <slot name="head" slot="head" />
   <a href="#contenido" class="skip-link">Saltar al contenido</a>
   <div class="min-h-screen flex flex-col">
-    <Nav />
+    <Nav hideBookingButton={hideNavBooking} />
     <main id="contenido" tabindex="-1" class="flex-1 focus:outline-none">
       <slot />
     </main>
@@ -24,7 +31,7 @@ export type Props = ComponentProps<typeof Layout>;
     Botón flotante global de WhatsApp.
   -->
   <WhatsAppButton
-    message="Hola!, me gustaría obtener más información sobre sus terapias y productos."
+    message={whatsappMessage || "Hola!, me gustaría obtener más información sobre sus terapias y productos."}
   />
 </Layout>
 

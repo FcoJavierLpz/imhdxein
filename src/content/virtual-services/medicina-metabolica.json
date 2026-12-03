@@ -1,0 +1,8 @@
+{
+  "title": "Medicina metabólica",
+  "description": "Evaluación de alteraciones metabólicas y factores relacionados con el control de glucosa, peso, lípidos y otros indicadores de salud.",
+  "icon": "Activity",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 3
+}

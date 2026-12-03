@@ -1,0 +1,65 @@
+---
+/**
+ * Aviso de la vista de revisión. Solo se renderiza en `pnpm dev` (`local`) o en el Deploy Preview
+ * autorizado para el PO (`preview`): nunca llega a un build de producción.
+ */
+import type { ProgramStatus } from '../../lib/virtual-consultation';
+
+interface Props {
+  effectiveStatus: ProgramStatus;
+  pendingRequirements: string[];
+  /** `preview`: versión preliminar compartida con el PO (Deploy Preview autorizado). */
+  mode: 'local' | 'preview';
+}
+
+const { effectiveStatus, pendingRequirements, mode } = Astro.props;
+const isPreview = mode === 'preview';
+const heading = mode === 'preview' ? 'Versión preliminar para revisión.' : 'Vista de revisión local.';
+const statusLabel: Record<ProgramStatus, string> = {
+  draft: 'en preparación (draft)',
+  coming_soon: 'próximamente',
+  active: 'activo',
+  paused: 'suspendido',
+};
+---
+
+<aside class="border-b border-brand-200 bg-brand-50" aria-label={heading.slice(0, -1)}>
+  <div class="container-custom px-4 py-3 text-sm text-deep-800">
+    {/* Preview del PO: mensaje breve, sin estados internos ni requisitos técnicos. */}
+    {isPreview ? (
+      <p>
+        <strong class="font-semibold">Versión preliminar para revisión.</strong> La agenda médica
+        todavía no está habilitada. Algunos datos y documentos están pendientes de confirmación.
+      </p>
+    ) : (
+    <>
+    <p>
+      <strong class="font-semibold">{heading}</strong>
+      {` Estado del programa: ${statusLabel[effectiveStatus]}. `}
+      {
+        effectiveStatus === 'draft'
+          ? 'Esta página no se genera en producción. '
+          : 'Lo marcado como pendiente no se muestra en producción. '
+      }
+      Los elementos marcados como «pendiente» todavía requieren aprobación. La agenda no está
+      habilitada; el botón de WhatsApp abre el WhatsApp institucional real (solo envía un mensaje
+      si tú lo envías).
+    </p>
+    {
+      pendingRequirements.length > 0 && (
+        <details class="mt-1">
+          <summary class="inline-flex min-h-11 cursor-pointer items-center font-medium text-brand-700">
+            {pendingRequirements.length} requisitos de activación pendientes
+          </summary>
+          <ul class="mt-1 mb-2 list-disc space-y-0.5 pl-5 text-deep-600">
+            {pendingRequirements.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+    </>
+    )}
+  </div>
+</aside>

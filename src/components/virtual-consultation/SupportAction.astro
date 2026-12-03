@@ -1,0 +1,57 @@
+---
+/**
+ * Botón de orientación por el WhatsApp Business institucional (canal complementario: informa y
+ * orienta, nunca confirma citas ni envía mensajes por sí mismo). Con `href` abre WhatsApp con el
+ * mensaje del programa, también en revisión. Sin enlace: en revisión se ve desactivado con una
+ * nota (WhatsApp no autorizado); en público no se renderiza nada.
+ */
+import { WHATSAPP_LOGO_PATH } from './icons';
+
+interface Props {
+  href: string | null;
+  review: boolean;
+  label: string;
+  onDark?: boolean;
+  class?: string;
+}
+
+const { href, review, label, onDark = false, class: className } = Astro.props;
+const buttonClass =
+  'inline-flex min-h-11 w-fit items-center gap-2 rounded-lg bg-whatsapp-strong px-5 py-3 font-semibold text-white';
+---
+
+{
+  href ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class:list={[
+        buttonClass,
+        'transition-all duration-200 hover:shadow-lg hover:brightness-90',
+        className,
+      ]}
+    >
+      <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d={WHATSAPP_LOGO_PATH} />
+      </svg>
+      {label}
+      <span class="sr-only"> por WhatsApp (se abre en una pestaña nueva)</span>
+    </a>
+  ) : (
+    review && (
+      <div class:list={['flex flex-col gap-2', className]}>
+        <span class:list={[buttonClass, 'cursor-not-allowed opacity-70']} aria-disabled="true">
+          <svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d={WHATSAPP_LOGO_PATH} />
+          </svg>
+          {label}
+        </span>
+        <p class:list={['max-w-sm text-xs', onDark ? 'text-brand-300' : 'text-brand-700']}>
+          Vista de revisión: el WhatsApp del programa no está autorizado (o su mensaje no es
+          válido); este botón no se publica así.
+        </p>
+      </div>
+    )
+  )
+}

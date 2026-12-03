@@ -1,0 +1,29 @@
+---
+/**
+ * Ícono decorativo de línea (viewBox 24×24, estilo lucide). Los paths llegan de src/lib/icons.ts
+ * o de la tabla local PAGE_ICONS; siempre `aria-hidden`: el texto vecino da el significado.
+ */
+interface Props {
+  paths: string;
+  size?: number;
+  class?: string;
+  strokeWidth?: number;
+}
+
+const { paths, size = 24, class: className, strokeWidth = 1.75 } = Astro.props;
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={strokeWidth}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+  focusable="false"
+  set:html={paths}
+/>

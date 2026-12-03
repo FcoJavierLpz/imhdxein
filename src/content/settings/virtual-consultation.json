@@ -1,0 +1,72 @@
+{
+  "program": {
+    "status": "draft",
+    "showInNavigation": false,
+    "showSitewideCTAs": false,
+    "comingSoonMessage": "",
+    "pausedMessage": ""
+  },
+  "huli": {
+    "bookingUrl": "",
+    "bookingEnabled": false,
+    "patientGuideUrl": "https://help.hulipractice.com/es/articles/10471819-guia-para-pacientes-como-conectarse-a-una-videoconsulta"
+  },
+  "contact": {
+    "assistantName": "",
+    "supportHours": "",
+    "expectedResponseTime": "",
+    "whatsappInitialMessage": "Hola, me interesa el Programa de Consulta Médica Virtual del Instituto DXEIN. Me gustaría conocer los servicios disponibles y recibir información para agendar una consulta. Gracias.",
+    "technicalSupportMessage": ""
+  },
+  "doctor": "dr-rodrigo-acevedo",
+  "consultation": {
+    "modalities": [
+      {
+        "name": "Primera consulta médica",
+        "description": "Valoración inicial, revisión de antecedentes, necesidades de salud y definición del plan de atención.",
+        "durationMinutes": null,
+        "price": null,
+        "isVisible": false
+      },
+      {
+        "name": "Consulta médica de seguimiento",
+        "description": "Revisión de evolución clínica, resultados de estudios y respuesta al tratamiento establecido.",
+        "durationMinutes": null,
+        "price": null,
+        "isVisible": false
+      }
+    ],
+    "availableHours": "",
+    "timezone": "",
+    "paymentMethods": [],
+    "paymentInstructions": "",
+    "cancellationPolicy": "",
+    "reschedulingPolicy": "",
+    "eligibleRegions": ""
+  },
+  "legal": {
+    "privacyNoticeUrl": "",
+    "teleconsultationConsentUrl": "",
+    "consentSigningUrl": "",
+    "bookingPoliciesUrl": ""
+  },
+  "consent": {
+    "documentVersion": "",
+    "effectiveDate": null,
+    "methods": [],
+    "instructions": "",
+    "submissionInstructions": ""
+  },
+  "safety": {
+    "emergencyNumber": "911"
+  },
+  "approvals": {
+    "doctorProfile": true,
+    "privacyNotice": false,
+    "teleconsultationConsent": false,
+    "bookingUrl": false,
+    "whatsappContact": true,
+    "operations": false,
+    "launch": false
+  }
+}

@@ -1,0 +1,207 @@
+---
+/**
+ * Sección 10 — Consentimiento informado (#consentimiento). Bloque editorial, no el documento
+ * legal: el documento aprobado, su versión, instrucciones y mecanismo de firma vienen de la
+ * configuración global. No hay firma, casilla ni recolección de datos en el sitio.
+ *
+ * Es el paso previo obligatorio a la agenda: con la reserva habilitada, todos los CTAs de
+ * agenda llevan aquí (resolveBookingFlow) y solo desde aquí se continúa a HuliPractice.
+ */
+import type { BookingState, VirtualConsultationPageModel } from '../../lib/virtual-consultation-page';
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+import PendingBadge from './PendingBadge.astro';
+
+interface Props {
+  consent: VirtualConsultationPageModel<unknown>['consentDocument'];
+  booking: BookingState;
+}
+
+const { consent, booking } = Astro.props;
+const review = booking.review;
+const preview = booking.preview;
+
+const scope = [
+  'La aceptación voluntaria de la modalidad de atención virtual.',
+  'Los alcances y beneficios esperados de la consulta.',
+  'Las limitaciones relacionadas con la exploración física a distancia.',
+  'La posibilidad de interrupciones o fallas de comunicación.',
+  'La confidencialidad y el tratamiento de tus datos personales.',
+  'La posibilidad de requerir una valoración médica presencial.',
+  'Los procedimientos que deberán seguirse ante una situación de emergencia.',
+  'Tus derechos y responsabilidades durante el proceso de atención.',
+];
+
+const steps = [
+  'Recibes la versión vigente del consentimiento.',
+  'Lo revisas y resuelves tus dudas con nuestro equipo.',
+  'Lo firmas mediante el mecanismo habilitado por el Instituto.',
+  'El documento se incorpora a tu expediente clínico electrónico.',
+];
+
+const versionLine = [
+  consent.version && `Versión ${consent.version}`,
+  consent.effectiveDate && `vigente desde ${consent.effectiveDate}`,
+]
+  .filter(Boolean)
+  .join(', ');
+---
+
+<section
+  id="consentimiento"
+  class="section-padding scroll-mt-24 bg-white lg:scroll-mt-36"
+  aria-labelledby="vc-consentimiento-title"
+>
+  <div class="container-custom">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-7">
+        <h2 id="vc-consentimiento-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+          Tu participación informada es fundamental
+        </h2>
+        <div class="mt-5 space-y-4 leading-relaxed text-deep-600">
+          <p>
+            Antes de realizar tu consulta médica virtual, es importante que conozcas las
+            características, alcances y limitaciones de esta modalidad de atención.
+          </p>
+          <p>
+            El consentimiento informado para teleconsulta permite dejar constancia de que has
+            recibido información suficiente, has tenido oportunidad de resolver tus dudas y aceptas
+            voluntariamente recibir atención médica a distancia. Es un requisito para recibir
+            atención médica virtual.
+          </p>
+        </div>
+
+        <h3 class="mt-10 font-heading text-xl font-bold text-deep-900">El documento contempla</h3>
+        <ul class="mt-5 grid gap-x-8 gap-y-3 sm:grid-cols-2">
+          {
+            scope.map((item) => (
+              <li class="flex gap-3 leading-relaxed text-deep-700">
+                <Icon paths={PAGE_ICONS.check} size={18} class="mt-1 shrink-0 text-sage-600" strokeWidth={2} />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        <p class="mt-8 border-t border-deep-100 pt-5 text-sm leading-relaxed text-deep-500">
+          El consentimiento informado se refiere a la atención médica. El tratamiento de tus datos
+          personales se explica por separado en el{' '}
+          <a href="#privacidad" class="font-medium text-deep-700 underline underline-offset-4 hover:text-deep-900">
+            aviso de privacidad
+          </a>.
+        </p>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-sage-50 p-6 md:p-8 lg:sticky lg:top-40">
+          {review && consent.pending && (
+            <PendingBadge
+              label={preview ? 'Documento pendiente de confirmación' : 'Documento y mecanismo de firma pendientes del PO'}
+              class="mb-4"
+            />
+          )}
+          <h3 class="font-heading text-xl font-bold text-deep-900">Cómo se completa</h3>
+          <ol class="mt-5 space-y-4">
+            {
+              steps.map((step, index) => (
+                <li class="flex gap-3 leading-relaxed text-deep-700">
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white font-heading text-sm font-bold text-sage-700">
+                    {index + 1}
+                  </span>
+                  <span class="pt-0.5">{step}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          {consent.instructions && (
+            <p class="mt-5 whitespace-pre-line text-sm leading-relaxed text-deep-600">
+              {consent.instructions}
+            </p>
+          )}
+          {!consent.instructions && (
+            <p class="mt-5 text-sm leading-relaxed text-deep-600">
+              Nuestro equipo te proporcionará las instrucciones para revisar y firmar el
+              consentimiento mediante el mecanismo habilitado por el Instituto.
+            </p>
+          )}
+
+          <div class="mt-6 flex flex-col items-start gap-3 border-t border-sage-200 pt-6">
+            {
+              consent.href ? (
+                <a
+                  href={consent.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-outline inline-flex min-h-11 items-center justify-center gap-2 bg-white text-base"
+                >
+                  <Icon paths={PAGE_ICONS.fileSignature} size={16} strokeWidth={2} />
+                  Consultar consentimiento informado para teleconsulta
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              ) : (
+                review && (
+                  <span
+                    class="btn-outline inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 bg-white text-base opacity-60"
+                    aria-disabled="true"
+                  >
+                    <Icon paths={PAGE_ICONS.fileSignature} size={16} strokeWidth={2} />
+                    Consultar consentimiento informado para teleconsulta
+                  </span>
+                )
+              )
+            }
+            {versionLine && <p class="text-xs text-deep-500">{versionLine}</p>}
+            {
+              consent.signingHref && (
+                <a
+                  href={consent.signingHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-600"
+                >
+                  Ir al mecanismo de firma autorizado
+                  <Icon paths={PAGE_ICONS.externalLink} size={14} strokeWidth={2} />
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              )
+            }
+            <p class="text-sm leading-relaxed text-deep-600">
+              Si tienes preguntas sobre el documento, podrás resolverlas antes de aceptar la
+              modalidad de atención.
+            </p>
+          </div>
+
+          {
+            booking.agendaHref ? (
+              <div class="mt-6 border-t border-sage-200 pt-6">
+                <p class="text-sm leading-relaxed text-deep-600">
+                  Cuando hayas revisado el consentimiento, continúa a la agenda para solicitar tu
+                  cita.
+                </p>
+                <a
+                  href={booking.agendaHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary mt-4 inline-flex min-h-11 items-center justify-center gap-2 text-base"
+                >
+                  Continuar a la agenda
+                  <Icon paths={PAGE_ICONS.externalLink} size={16} strokeWidth={2} />
+                  <span class="sr-only"> (se abre en una pestaña nueva)</span>
+                </a>
+              </div>
+            ) : (
+              review && !preview && (
+                <p class="mt-6 border-t border-sage-200 pt-6 text-xs leading-relaxed text-brand-700">
+                  Vista de revisión: con la agenda habilitada, todos los botones «Agenda tu
+                  consulta» traerán aquí primero y desde este punto se continuará a HuliPractice.
+                  No hay casilla ni firma en el sitio.
+                </p>
+              )
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

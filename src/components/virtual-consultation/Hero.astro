@@ -1,0 +1,106 @@
+---
+/** Sección 01 — Hero principal (#inicio). */
+import { Image } from 'astro:assets';
+import background from '../../assets/images/background.webp';
+import type { BookingState } from '../../lib/virtual-consultation-page';
+import BookingAction from './BookingAction.astro';
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+interface Props {
+  booking: BookingState;
+  /** Sin servicios publicados no hay sección a la que enlazar. */
+  showServicesLink: boolean;
+}
+
+const props = Astro.props;
+
+const highlights = [
+  { icon: PAGE_ICONS.stethoscope, label: 'Atención profesional' },
+  { icon: PAGE_ICONS.video, label: 'Videoconsulta privada' },
+  { icon: PAGE_ICONS.clipboardCheck, label: 'Seguimiento médico personalizado' },
+];
+---
+
+<section
+  id="inicio"
+  class="on-dark relative overflow-hidden bg-deep-900 py-14 md:py-28"
+  aria-labelledby="vc-hero-title"
+>
+  <!-- Azul garganta (comunicación) sobre la base salvia del instituto: la energía de la consulta a distancia. -->
+  <div class="absolute inset-0 bg-gradient-to-br from-chakra-throat/45 via-sage-900 to-deep-900"></div>
+  <!-- Imagen institucional del sitio (la de lotus-bg), recortada a su mitad izquierda: ciencia
+       (microscopio, ADN) y botánica. La mitad derecha, con una persona tomando notas, nunca se
+       muestra para que no se confunda con el médico del programa. -->
+  <div class="absolute inset-y-0 left-0 w-[185%] opacity-20 sm:w-[170%]" aria-hidden="true">
+    <Image
+      src={background}
+      alt=""
+      widths={[960, 1536]}
+      sizes="185vw"
+      loading="eager"
+      class="h-full w-full object-cover object-left"
+    />
+  </div>
+  <div class="absolute inset-0 bg-gradient-to-t from-deep-900 via-deep-900/40 to-transparent"></div>
+
+  <div class="container-custom relative z-10 px-4">
+    <div class="max-w-3xl">
+      <p class="mb-5 inline-flex items-center gap-2 rounded-full md:mb-6 bg-white/10 px-4 py-2 backdrop-blur-sm">
+        <Icon paths={PAGE_ICONS.globe} size={16} class="text-brand-300" strokeWidth={2} />
+        <span class="text-sm font-medium text-brand-300">Tu salud no tiene fronteras</span>
+      </p>
+
+      <h1 id="vc-hero-title" class="text-4xl font-heading font-bold leading-tight text-white md:text-6xl">
+        Consulta Médica <span class="headline-accent">Virtual</span>
+      </h1>
+      <p class="mt-4 font-heading text-xl text-white md:mt-5 md:text-2xl">
+        Atención médica integral, estés donde estés.
+      </p>
+
+      <div class="mt-5 max-w-2xl space-y-4 text-lg leading-relaxed text-deep-200 md:mt-6">
+        <p>
+          En el Instituto de Medicina Integrativa y Holística DXEIN acercamos nuestros servicios
+          médicos a ti mediante una modalidad de atención virtual que combina conocimiento clínico,
+          tecnología y una visión integral del ser humano.
+        </p>
+        <p>
+          Recibe valoración médica, orientación personalizada y seguimiento profesional desde la
+          comodidad de tu hogar.
+        </p>
+      </div>
+
+      <BookingAction
+        class="mt-8 md:mt-10"
+        booking={props.booking}
+        onDark
+      >
+        {props.showServicesLink && (
+        <a
+          href="#servicios"
+          class:list={[
+            'btn-outline inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap !border-white/30 text-base !text-white hover:!bg-white/10',
+            // Sin agenda, en móvil la acción funcional va primero para que se encuentre enseguida.
+            !props.booking.ctaHref && 'max-md:order-first',
+          ]}
+        >
+          Conoce nuestros servicios
+          <Icon paths={PAGE_ICONS.arrowDown} size={16} strokeWidth={2} />
+        </a>
+        )}
+      </BookingAction>
+
+      <ul class="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-t border-white/15 pt-6 text-sm text-deep-200 md:mt-10">
+        {
+          highlights.map((item) => (
+            <li class="flex items-center gap-2">
+              <Icon paths={item.icon} size={18} class="text-brand-300" />
+              {item.label}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+<div class="h-1.5 chakra-gradient"></div>

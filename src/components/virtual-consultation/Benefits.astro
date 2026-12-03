@@ -1,0 +1,68 @@
+---
+/** Sección 03 — Beneficios del programa (#beneficios). */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+const benefits = [
+  {
+    icon: PAGE_ICONS.house,
+    title: 'Atención sin desplazamientos',
+    text: 'Accede a nuestros servicios desde tu hogar, dentro de las regiones autorizadas para la atención virtual.',
+  },
+  {
+    icon: PAGE_ICONS.stethoscope,
+    title: 'Valoración médica profesional',
+    text: 'Recibe una evaluación individualizada de acuerdo con tu condición y necesidades de salud.',
+  },
+  {
+    icon: PAGE_ICONS.shieldPlus,
+    title: 'Prevención y seguimiento',
+    text: 'Da continuidad a la atención de enfermedades crónicas estables y al cuidado preventivo.',
+  },
+  {
+    icon: PAGE_ICONS.apple,
+    title: 'Bienestar nutricional y metabólico',
+    text: 'Conoce los factores nutricionales y metabólicos que pueden influir en tu salud.',
+  },
+  {
+    icon: PAGE_ICONS.flower,
+    title: 'Enfoque integrativo y holístico',
+    text: 'Una atención que considera tu bienestar físico, mental, emocional y espiritual.',
+  },
+  {
+    icon: PAGE_ICONS.clipboardCheck,
+    title: 'Continuidad de tu atención',
+    text: 'Revisa tus estudios, recomendaciones y evolución con acompañamiento médico.',
+  },
+];
+---
+
+<section id="beneficios" class="section-padding scroll-mt-24 lg:scroll-mt-36 bg-sage-50" aria-labelledby="vc-beneficios-title">
+  <div class="container-custom">
+    <div class="mx-auto mb-14 max-w-2xl text-center">
+      <h2 id="vc-beneficios-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        Cuidamos tu salud más allá de la distancia
+      </h2>
+      <p class="mt-4 leading-relaxed text-deep-600">
+        Una modalidad de atención diseñada para facilitar el acceso a nuestros servicios y
+        acompañarte en las diferentes etapas del cuidado de tu salud.
+      </p>
+    </div>
+
+    <ul class="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        benefits.map((benefit) => (
+          <li class="flex gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-sage-600 shadow-sm">
+              <Icon paths={benefit.icon} size={22} />
+            </span>
+            <div>
+              <h3 class="font-heading text-lg font-bold text-deep-900">{benefit.title}</h3>
+              <p class="mt-1.5 leading-relaxed text-deep-600">{benefit.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

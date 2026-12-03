@@ -1,0 +1,120 @@
+---
+/**
+ * Sección 11 — Seguridad y emergencias (#seguridad). La advertencia principal siempre está
+ * visible (nunca en un acordeón). Tono sereno: acento discreto, sin alarmismo.
+ * El número de emergencias viene de `safety.emergencyNumber` (911 en México).
+ */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+interface Props {
+  emergencyNumber: string;
+}
+
+const { emergencyNumber } = Astro.props;
+const emergencyTel = `tel:${emergencyNumber.replace(/[^\d+]/g, '')}`;
+
+const alarmSigns = [
+  'Dolor intenso en el pecho.',
+  'Dificultad respiratoria importante.',
+  'Pérdida del estado de alerta o del conocimiento.',
+  'Debilidad, dificultad para hablar u otros déficits neurológicos de aparición súbita.',
+  'Hemorragia importante.',
+  'Convulsiones.',
+  'Dolor abdominal intenso acompañado de signos de gravedad.',
+  'Descompensación cardiovascular u otros síntomas graves.',
+];
+
+const interruption = [
+  'Si durante la consulta se presenta una falla de conexión, intenta ingresar nuevamente mediante el enlace proporcionado.',
+  'En caso de que no sea posible restablecer la comunicación, nuestro equipo utilizará los canales de contacto previamente acordados para orientarte y determinar si es posible continuar, reprogramar la consulta o indicar una valoración presencial.',
+  'Si durante la interrupción presentas síntomas de alarma o una emergencia médica, solicita atención inmediata en los servicios de urgencias de tu localidad, sin esperar a restablecer la videollamada.',
+];
+---
+
+<section
+  id="seguridad"
+  class="section-padding scroll-mt-24 bg-sage-50 lg:scroll-mt-36"
+  aria-labelledby="vc-seguridad-title"
+>
+  <div class="container-custom">
+    <div class="mx-auto mb-12 max-w-2xl text-center">
+      <h2 id="vc-seguridad-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        Tu seguridad es nuestra prioridad
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-deep-700">
+        La consulta médica virtual no sustituye los servicios de urgencias ni la valoración médica
+        presencial cuando esta sea necesaria.
+      </p>
+    </div>
+
+    <div class="mx-auto max-w-5xl overflow-hidden rounded-2xl bg-white shadow-[0_2px_8px_-2px_rgba(100,64,0,0.06),0_8px_24px_-8px_rgba(100,64,0,0.08)]">
+      <div class="border-l-4 border-chakra-root p-6 md:p-10">
+        <div class="flex items-start gap-4">
+          <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-chakra-root/10 text-chakra-root">
+            <Icon paths={PAGE_ICONS.siren} size={22} />
+          </span>
+          <h3 class="pt-2 font-heading text-xl font-bold text-deep-900 md:text-2xl">
+            Si presentas alguno de estos signos de alarma, busca atención médica inmediata
+          </h3>
+        </div>
+
+        <ul class="mt-6 grid gap-x-10 gap-y-3 md:grid-cols-2">
+          {
+            alarmSigns.map((sign) => (
+              <li class="flex gap-3 leading-relaxed text-deep-700">
+                <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-chakra-root" aria-hidden="true" />
+                {sign}
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8 rounded-xl bg-deep-50 p-5 md:flex md:items-center md:justify-between md:gap-8 md:p-6">
+          <div>
+            <p class="font-semibold leading-relaxed text-deep-900">
+              Acude al servicio de urgencias más cercano o llama al número de emergencias de tu
+              localidad.
+            </p>
+            <p class="mt-1 text-sm leading-relaxed text-deep-600">
+              Si te encuentras fuera de México, llama al número de emergencias del país donde estés.
+            </p>
+          </div>
+          <a
+            href={emergencyTel}
+            class="mt-4 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border-2 border-chakra-root px-5 py-2 font-semibold text-chakra-root transition-colors hover:bg-chakra-root hover:text-white md:mt-0"
+          >
+            <Icon paths={PAGE_ICONS.phone} size={18} strokeWidth={2} />
+            En México, llama al {emergencyNumber}
+          </a>
+        </div>
+
+        <p class="mt-6 leading-relaxed text-deep-700">
+          No esperes a que se confirme una consulta virtual ni a recibir respuesta por WhatsApp ante
+          una situación de emergencia.
+        </p>
+      </div>
+    </div>
+
+    <div class="mx-auto mt-12 max-w-5xl">
+      <div class="flex items-center gap-3">
+        <Icon paths={PAGE_ICONS.wifiOff} size={22} class="shrink-0 text-deep-500" />
+        <h3 class="font-heading text-xl font-bold text-deep-900 md:text-2xl">
+          ¿Qué sucede si se interrumpe la videollamada?
+        </h3>
+      </div>
+      <ol class="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-3">
+        {
+          interruption.map((text, index) => (
+            <li class="border-t border-sage-200 pt-4 leading-relaxed text-deep-600">
+              <span class="font-heading text-sm font-bold text-sage-700" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <p class="mt-1">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
