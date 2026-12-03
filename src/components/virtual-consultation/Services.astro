@@ -1,0 +1,97 @@
+---
+/**
+ * Sección 04 — Cartera de servicios médicos virtuales (#servicios).
+ * Los servicios describen las áreas que atiende el médico; no son modalidades de reserva.
+ * Cada servicio tiene un ancla estable (#servicio-<slug>) para enlaces internos.
+ */
+import { getVirtualServiceIconPaths } from '../../lib/icons';
+import type { PageService } from '../../lib/virtual-consultation-page';
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+import PendingBadge from './PendingBadge.astro';
+import SupportAction from './SupportAction.astro';
+
+interface Props {
+  services: PageService[];
+  supportHref: string | null;
+  review: boolean;
+}
+
+const { services, supportHref, review } = Astro.props;
+const showGuidance = Boolean(supportHref) || review;
+---
+
+<section id="servicios" class="section-padding scroll-mt-24 lg:scroll-mt-36 bg-white" aria-labelledby="vc-servicios-title">
+  <div class="container-custom">
+    <div class="mx-auto mb-14 max-w-2xl text-center">
+      <h2 id="vc-servicios-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        Servicios médicos a tu alcance
+      </h2>
+      <p class="mt-4 leading-relaxed text-deep-600">
+        Conoce las áreas de atención disponibles a través de nuestro Programa de Consulta Médica
+        Virtual.
+      </p>
+    </div>
+
+    <ol class="grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      {services.map((service, index) => (
+        <li id={`servicio-${service.id}`} class="scroll-mt-28 border-t lg:scroll-mt-40 border-deep-200 pt-6">
+          <div class="flex items-center justify-between gap-3">
+            <span class="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
+              <Icon paths={getVirtualServiceIconPaths(service.icon)} size={22} />
+            </span>
+            <span class="font-heading text-sm font-bold tracking-wider text-brand-700" aria-hidden="true">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+          <h3 class="mt-4 font-heading text-xl font-bold text-deep-900">{service.title}</h3>
+          <div class="mt-2 space-y-3 leading-relaxed text-deep-600">
+            {service.description
+              .split(/\n\s*\n/)
+              .filter(Boolean)
+              .map((paragraph) => (
+                <p>{paragraph}</p>
+              ))}
+          </div>
+          {review && service.pending && <PendingBadge class="mt-3" />}
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-16 grid gap-6 lg:grid-cols-5">
+      <div class="flex gap-4 rounded-2xl bg-deep-50 p-6 text-sm leading-relaxed text-deep-600 md:p-8 lg:col-span-3">
+        <Icon paths={PAGE_ICONS.info} size={22} class="mt-0.5 shrink-0 text-deep-500" />
+        <div class="space-y-3">
+          <p>
+            La disponibilidad y pertinencia de cada servicio se determinan de acuerdo con la
+            condición clínica del paciente y las competencias del médico responsable. En algunos
+            casos será necesario complementar la consulta virtual con una valoración presencial,
+            exploración física o estudios adicionales.
+          </p>
+          <p>
+            La valoración ayurvédica constituye un enfoque complementario y no sustituye el
+            diagnóstico clínico ni los tratamientos médicos indicados.
+          </p>
+        </div>
+      </div>
+
+      {
+        showGuidance && (
+          <div class="flex flex-col justify-center rounded-2xl bg-sage-50 p-6 md:p-8 lg:col-span-2">
+            <h3 class="font-heading text-xl font-bold text-deep-900">¿No sabes qué servicio necesitas?</h3>
+            <p class="mt-2 leading-relaxed text-deep-600">
+              Nuestro equipo puede orientarte para iniciar el proceso de atención y resolver tus
+              dudas administrativas.
+            </p>
+            <SupportAction
+              class="mt-5"
+              href={supportHref}
+              review={review}
+              label="Solicitar orientación"
+            />
+          </div>
+        )
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,115 @@
+---
+/**
+ * /consulta-virtual — Programa de Consulta Médica Virtual (secciones 01–13; Módulos 2 y 3).
+ *
+ * Ruta dinámica a propósito: `getStaticPaths` devuelve la página solo si el programa es público,
+ * si es el servidor de desarrollo o si es el Deploy Preview autorizado para el PO
+ * (isAuthorizedPreviewBuild). En draft, el build de producción (y cualquier otro preview) no
+ * genera ningún HTML: la ruta responde 404 y no entra al sitemap.
+ * Ver docs/programa-consulta-medica-virtual.md §8 y §23.
+ *
+ * Todos los CTAs de agenda consumen `page.booking` (flujo centralizado: consentimiento primero).
+ */
+export const prerender = true;
+
+import type { GetStaticPaths } from 'astro';
+import Benefits from '../../components/virtual-consultation/Benefits.astro';
+import Closing from '../../components/virtual-consultation/Closing.astro';
+import Consent from '../../components/virtual-consultation/Consent.astro';
+import Doctor from '../../components/virtual-consultation/Doctor.astro';
+import Faq from '../../components/virtual-consultation/Faq.astro';
+import Hero from '../../components/virtual-consultation/Hero.astro';
+import HowItWorks from '../../components/virtual-consultation/HowItWorks.astro';
+import Modalities from '../../components/virtual-consultation/Modalities.astro';
+import Preparation from '../../components/virtual-consultation/Preparation.astro';
+import ProgramIntro from '../../components/virtual-consultation/ProgramIntro.astro';
+import ReviewBanner from '../../components/virtual-consultation/ReviewBanner.astro';
+import Safety from '../../components/virtual-consultation/Safety.astro';
+import SectionNav from '../../components/virtual-consultation/SectionNav.astro';
+import Services from '../../components/virtual-consultation/Services.astro';
+import Technology from '../../components/virtual-consultation/Technology.astro';
+import MainLayout from '../../layouts/MainLayout.astro';
+import {
+  isAuthorizedPreviewBuild,
+  resolveProgramRenderMode,
+  shouldGenerateProgramPage,
+} from '../../lib/virtual-consultation';
+import {
+  getVirtualConsultation,
+  getVirtualConsultationPage,
+} from '../../lib/virtual-consultation-content';
+
+export const getStaticPaths = (async () => {
+  const program = await getVirtualConsultation();
+  return shouldGenerateProgramPage(program, {
+    isDev: import.meta.env.DEV,
+    isPreview: isAuthorizedPreviewBuild(process.env),
+  })
+    ? [{ params: { slug: undefined } }]
+    : [];
+}) satisfies GetStaticPaths;
+
+// Revisión (ver borrador): servidor de desarrollo y Deploy Preview autorizado.
+// Reservas reales: solo en el build de producción de Netlify (permiso independiente).
+const { review, preview: isPreview, allowBooking } = resolveProgramRenderMode(process.env, {
+  isDev: import.meta.env.DEV,
+});
+const page = await getVirtualConsultationPage({ review, preview: isPreview, allowBooking });
+const { booking } = page;
+const hasServices = page.services.length > 0;
+
+const sectionLinks = [
+  { href: '#programa', label: 'El programa' },
+  hasServices && { href: '#servicios', label: 'Servicios' },
+  page.doctor && { href: '#medico', label: 'Médico' },
+  { href: '#modalidades', label: 'Modalidades' },
+  { href: '#como-funciona', label: 'Cómo funciona' },
+  { href: '#preparacion', label: 'Preparación' },
+  { href: '#consentimiento', label: 'Consentimiento' },
+  { href: '#seguridad', label: 'Seguridad' },
+  { href: '#preguntas-frecuentes', label: 'Preguntas' },
+].filter((link): link is { href: string; label: string } => Boolean(link));
+---
+
+<MainLayout
+  title="Consulta Médica Virtual"
+  description="Recibe atención médica integral, orientación personalizada y seguimiento profesional a distancia con el Instituto de Medicina Integrativa y Holística DXEIN."
+  noindex={review}
+  hideNavBooking={review}
+  whatsappMessage={page.floatingWhatsAppMessage}
+>
+  {
+    page.review && (
+      <ReviewBanner
+        effectiveStatus={page.effectiveStatus}
+        pendingRequirements={page.pendingRequirements}
+        mode={isPreview ? 'preview' : 'local'}
+      />
+    )
+  }
+  <Hero booking={booking} showServicesLink={hasServices} />
+  <SectionNav links={sectionLinks} />
+  <ProgramIntro />
+  <Benefits />
+  {
+    hasServices && (
+      <Services
+        services={page.services}
+        supportHref={page.supportHref}
+        review={page.review}
+      />
+    )
+  }
+  {page.doctor && <Doctor doctor={page.doctor} booking={booking} />}
+  <Modalities modalities={page.modalities} schedule={page.schedule} booking={booking} />
+  <HowItWorks booking={booking} />
+  <Preparation patientGuideHref={page.patientGuideHref} review={page.review} />
+  <Technology privacyNoticeHref={page.privacyNoticeHref} review={page.review} preview={page.preview} />
+  <Consent consent={page.consentDocument} booking={booking} />
+  <Safety emergencyNumber={page.emergencyNumber} />
+  <Faq />
+  <Closing
+    booking={booking}
+    supportHref={page.supportHref}
+  />
+</MainLayout>

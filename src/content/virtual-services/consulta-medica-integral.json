@@ -1,0 +1,8 @@
+{
+  "title": "Consulta médica integral",
+  "description": "Valoración general de tu estado de salud mediante la revisión de síntomas, antecedentes médicos, hábitos y estudios clínicos. Incluye la posibilidad de solicitar una segunda opinión médica sobre tus síntomas o enfermedades.",
+  "icon": "Stethoscope",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 1
+}

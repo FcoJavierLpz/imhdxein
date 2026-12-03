@@ -21,6 +21,8 @@ export interface Props {
   imageAlt?: string;
   /** Artículos del blog: og:type "article" con fecha de publicación y autor. */
   article?: { publishedTime: Date; author: string };
+  /** Páginas que no deben indexarse (p. ej. la versión preliminar de un programa). */
+  noindex?: boolean;
 }
 
 const siteName = 'IMHDXEIN - Instituto de Medicina Holística Dxein';
@@ -33,6 +35,7 @@ const {
   image,
   imageAlt,
   article,
+  noindex = false,
 } = Astro.props;
 
 // La marca se añade si cabe en los 60 caracteres que Google muestra; los nombres largos de
@@ -66,7 +69,7 @@ const ogImageAlt = imageAlt ?? title ?? siteName;
     <title>{fullTitle}</title>
     <meta name="description" content={metaDesc} />
     <meta name="author" content={article?.author ?? 'IMHDXEIN'} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <!-- Verificación de propiedad en Google Search Console: no eliminar mientras se use la cuenta. -->
     <meta name="google-site-verification" content="-JJBWSSazLPj-RKtapBDLAD9Aco1OtzHARNV5CpWhLE" />
     <link rel="canonical" href={canonicalURL} />

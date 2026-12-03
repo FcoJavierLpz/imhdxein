@@ -1,0 +1,105 @@
+---
+/**
+ * Sección 02 — Introducción y filosofía (#programa).
+ * Copia de la especificación maestra, adaptada a un único médico responsable.
+ */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+const dimensions = [
+  { icon: PAGE_ICONS.heartPulse, label: 'Cuerpo' },
+  { icon: PAGE_ICONS.brain, label: 'Mente' },
+  { icon: PAGE_ICONS.heart, label: 'Emociones' },
+  { icon: PAGE_ICONS.flower, label: 'Espíritu' },
+];
+---
+
+<section id="programa" class="section-padding scroll-mt-24 lg:scroll-mt-36 bg-white" aria-labelledby="vc-programa-title">
+  <div class="container-custom">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5">
+        <div class="lg:sticky lg:top-40">
+          <h2 id="vc-programa-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+            Una visión integral de tu salud, ahora más cerca de ti
+          </h2>
+
+          <figure class="mt-8 border-t border-brand-200 pt-8">
+            <blockquote class="font-heading text-xl italic leading-relaxed text-deep-800 md:text-2xl">
+              «La salud integral comienza cuando comprendemos que cada persona es una unidad: cuerpo,
+              mente, emociones y espíritu».
+            </blockquote>
+          </figure>
+
+          <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2">
+            {
+              dimensions.map((dimension) => (
+                <li class="flex items-center gap-2.5 rounded-xl bg-sage-50 px-3 py-3 text-sm font-medium text-deep-800">
+                  <Icon paths={dimension.icon} size={20} class="shrink-0 text-sage-600" />
+                  {dimension.label}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <div class="max-w-2xl space-y-5 leading-relaxed text-deep-600 lg:col-span-7 lg:text-lg">
+        <p>
+          En el Instituto de Medicina Integrativa y Holística DXEIN creemos que la salud va más allá
+          de tratar una enfermedad. Comprendemos al ser humano como una unidad integral en la que
+          interactúan los aspectos físicos, metabólicos, emocionales, mentales y sociales,
+          reconociendo también la dimensión espiritual de cada persona.
+        </p>
+        <p>
+          Nuestro Programa de Consulta Médica Virtual nace con el propósito de acercar la atención
+          profesional a quienes desean cuidar su salud, independientemente de la distancia que los
+          separa de nuestro Instituto, siempre que su condición clínica y lugar de residencia
+          permitan esta modalidad de atención.
+        </p>
+        <p>
+          Mediante tecnología de videocomunicación y expediente clínico electrónico, nuestro médico
+          puede realizar valoraciones médicas, revisar estudios clínicos, establecer planes de
+          atención y dar seguimiento a diferentes condiciones de salud.
+        </p>
+        <p>
+          A través de esta modalidad, el médico responsable podrá conocer tu historia clínica,
+          escuchar tus necesidades, identificar factores que influyen en tu bienestar y diseñar
+          estrategias de atención individualizadas, integrando los conocimientos de la medicina
+          convencional con enfoques complementarios de la medicina integrativa y holística.
+        </p>
+        <p>
+          Nuestro propósito es acompañarte de manera humana, responsable y profesional, promoviendo
+          decisiones informadas sobre tu salud y favoreciendo la continuidad de tu atención médica.
+        </p>
+
+        <!-- Aclaración del PO: el programa también ofrece atención médica convencional. -->
+        <div class="!mt-10 rounded-2xl bg-sage-50 p-6 md:p-8">
+          <h3 class="font-heading text-xl font-bold text-deep-900 md:text-2xl">
+            Una atención médica adaptada a tus necesidades
+          </h3>
+          <div class="mt-3 space-y-4 text-base">
+            <p>
+              Cada paciente tiene una historia, necesidades y expectativas diferentes respecto al
+              cuidado de su salud.
+            </p>
+            <p>
+              Nuestro Programa de Consulta Médica Virtual ofrece atención médica convencional,
+              nutricional, integrativa y holística, permitiendo orientar cada consulta de acuerdo
+              con tu condición clínica, preferencias y objetivos de salud.
+            </p>
+            <p>
+              Ya sea que busques una valoración médica, una segunda opinión, seguimiento de una
+              enfermedad o un abordaje complementario, el médico establecerá contigo las
+              alternativas de atención más adecuadas.
+            </p>
+          </div>
+        </div>
+
+        <p class="border-t border-deep-100 pt-5 text-base text-deep-500">
+          Las terapias complementarias se consideran de acuerdo con tus necesidades, la evidencia
+          disponible y su seguridad, sin sustituir los tratamientos médicos que resulten necesarios.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

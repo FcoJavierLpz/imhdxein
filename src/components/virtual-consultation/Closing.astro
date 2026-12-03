@@ -1,0 +1,81 @@
+---
+/**
+ * Sección 13 — Cierre y conversión (#agendar). Cierra la página con el mismo fondo del hero.
+ * CTA principal: el flujo centralizado de reserva (BookingAction). CTA secundario: orientación
+ * por WhatsApp Business institucional, solo cuando el programa es público y está autorizado.
+ */
+import type { BookingState } from '../../lib/virtual-consultation-page';
+import BookingAction from './BookingAction.astro';
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+import SupportAction from './SupportAction.astro';
+
+interface Props {
+  booking: BookingState;
+  supportHref: string | null;
+}
+
+const { booking, supportHref } = Astro.props;
+const showSupport = Boolean(supportHref) || booking.review;
+---
+
+<section
+  id="agendar"
+  class="on-dark relative scroll-mt-24 overflow-hidden bg-deep-900 py-20 md:py-28 lg:scroll-mt-36"
+  aria-labelledby="vc-agendar-title"
+>
+  <div class="absolute inset-0 bg-gradient-to-tr from-chakra-throat/35 via-sage-900 to-deep-900"></div>
+
+  <div class="container-custom relative z-10 px-4">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2">
+        <Icon paths={PAGE_ICONS.globe} size={16} class="text-brand-300" strokeWidth={2} />
+        <span class="text-sm font-medium text-brand-300">Tu salud no tiene fronteras</span>
+      </p>
+      <h2 id="vc-agendar-title" class="text-3xl font-heading font-bold leading-tight text-white md:text-5xl">
+        Da el siguiente paso hacia el cuidado integral de tu salud
+      </h2>
+      <div class="mx-auto mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-deep-200">
+        <p>
+          La distancia no tiene por qué ser un obstáculo para recibir orientación médica y
+          continuar cuidando tu bienestar.
+        </p>
+        <p>
+          En el Instituto de Medicina Integrativa y Holística DXEIN queremos acompañarte con una
+          atención cercana, profesional y respetuosa de tus necesidades.
+        </p>
+        <p>
+          Conoce una forma de recibir atención médica que integra conocimiento clínico, tecnología
+          y una visión integral del ser humano.
+        </p>
+      </div>
+
+      <BookingAction booking={booking} onDark centered class="mt-10" />
+
+      {
+        showSupport && (
+          <div class="mt-10 flex flex-col items-center gap-4 border-t border-white/15 pt-8">
+            <p class="text-deep-200">¿Tienes dudas antes de agendar?</p>
+            <SupportAction
+              href={supportHref}
+              review={booking.review}
+              label="Habla con nuestro equipo de atención"
+              onDark
+              class="items-center text-center"
+            />
+          </div>
+        )
+      }
+
+      <figure class="mx-auto mt-14 max-w-2xl">
+        <blockquote class="font-heading text-xl italic leading-relaxed text-white md:text-2xl">
+          «La salud integral comienza cuando comprendemos que cada persona es una unidad: cuerpo,
+          mente, emociones y espíritu».
+        </blockquote>
+        <figcaption class="mt-3 text-sm text-deep-300">
+          Instituto de Medicina Integrativa y Holística DXEIN
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

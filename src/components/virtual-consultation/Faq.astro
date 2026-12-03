@@ -1,0 +1,128 @@
+---
+/**
+ * Sección 12 — Preguntas frecuentes (#preguntas-frecuentes). Acordeón nativo
+ * (`details`/`summary`): accesible con teclado y sin JS de cliente. Las respuestas operativas
+ * remiten a sus secciones (#modalidades, #privacidad…) en lugar de repetir tarifas, horarios o
+ * enlaces, y no adelantan datos que el PO aún no ha confirmado.
+ */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+interface Faq {
+  question: string;
+  answer: string;
+  link?: { href: string; label: string };
+}
+
+const faqs: Faq[] = [
+  {
+    question: '¿La consulta virtual sustituye una consulta presencial?',
+    answer:
+      'No en todos los casos. La modalidad virtual permite realizar valoraciones, orientación clínica y seguimiento cuando es apropiado. El médico determinará si necesitas una exploración física, estudios adicionales o atención presencial.',
+  },
+  {
+    question: '¿Necesito interesarme en la medicina integrativa para usar el programa?',
+    answer:
+      'No. El programa ofrece atención médica convencional, nutricional, integrativa y holística. Puedes buscar una valoración médica, una segunda opinión o el seguimiento de una enfermedad, y el médico establecerá contigo las alternativas de atención más adecuadas.',
+  },
+  {
+    question: '¿Puedo recibir atención si vivo en otra ciudad?',
+    answer:
+      'Sí, siempre que tu ubicación se encuentre dentro de las regiones autorizadas para el programa y tu condición permita recibir atención a distancia. Nuestro equipo podrá confirmarlo antes de programar tu cita.',
+  },
+  {
+    question: '¿Necesito instalar algún programa?',
+    answer:
+      'Recibirás un enlace y las indicaciones necesarias para acceder a la videoconsulta. Nuestro equipo podrá orientarte sobre los requisitos técnicos de tu dispositivo.',
+    link: { href: '#preparacion', label: 'Qué necesitas para tu consulta' },
+  },
+  {
+    question: '¿Cuánto dura una consulta?',
+    answer:
+      'La duración depende de la modalidad seleccionada. Podrás conocerla al solicitar tu cita y recibir la confirmación correspondiente.',
+    link: { href: '#modalidades', label: 'Ver modalidades de atención' },
+  },
+  {
+    question: '¿Cuál es el costo de la consulta?',
+    answer:
+      'El costo depende de la modalidad de atención. Podrás consultar la información correspondiente antes de confirmar tu cita.',
+    link: { href: '#modalidades', label: 'Ver modalidades de atención' },
+  },
+  {
+    question: '¿Puedo enviar mis estudios médicos?',
+    answer:
+      'Sí. Nuestro equipo te indicará el canal autorizado para compartir tus estudios y documentos médicos de forma adecuada.',
+  },
+  {
+    question: '¿Puedo recibir una receta médica?',
+    answer:
+      'Cuando exista indicación clínica y sea legalmente procedente, el médico podrá emitir una receta médica u otras indicaciones de atención.',
+  },
+  {
+    question: '¿Debo suspender mi tratamiento médico actual?',
+    answer:
+      'No debes suspender ni modificar tus medicamentos por cuenta propia. Las recomendaciones integrativas se valorarán considerando tus tratamientos vigentes, su seguridad y las posibles interacciones.',
+  },
+  {
+    question: '¿Cómo se protege mi información?',
+    answer:
+      'Tu información se gestiona conforme al aviso de privacidad del Instituto y los procedimientos establecidos para la atención médica y el expediente clínico.',
+    link: { href: '#privacidad', label: 'Tecnología y confidencialidad' },
+  },
+  {
+    question: '¿Qué pasa si necesito cancelar o cambiar mi cita?',
+    answer:
+      'Contacta al equipo de atención o utiliza el mecanismo autorizado para gestionar tu cita. La cancelación y reprogramación estarán sujetas a las políticas vigentes del Instituto.',
+  },
+  {
+    question: '¿Puedo utilizar la consulta virtual ante una emergencia?',
+    answer:
+      'No. Ante síntomas graves o una emergencia médica, acude al servicio de urgencias más cercano o llama al número local de emergencias.',
+    link: { href: '#seguridad', label: 'Seguridad y emergencias' },
+  },
+];
+---
+
+<section
+  id="preguntas-frecuentes"
+  class="section-padding scroll-mt-24 bg-white lg:scroll-mt-36"
+  aria-labelledby="vc-faq-title"
+>
+  <div class="container-custom">
+    <div class="mx-auto max-w-3xl">
+      <h2 id="vc-faq-title" class="text-center text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        Resolvemos tus dudas
+      </h2>
+
+      <div class="mt-12 divide-y divide-deep-100 border-y border-deep-100">
+        {
+          faqs.map((faq) => (
+            <details class="group">
+              <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-5 font-heading text-lg font-semibold text-deep-900 marker:hidden hover:text-brand-700 [&::-webkit-details-marker]:hidden">
+                {faq.question}
+                <Icon
+                  paths={PAGE_ICONS.chevronDown}
+                  size={20}
+                  strokeWidth={2}
+                  class="shrink-0 text-deep-400 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+                />
+              </summary>
+              <div class="pb-6 pr-9 leading-relaxed text-deep-600">
+                <p>{faq.answer}</p>
+                {faq.link && (
+                  <a
+                    href={faq.link.href}
+                    class="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-600"
+                  >
+                    {faq.link.label}
+                    <Icon paths={PAGE_ICONS.arrowRight} size={14} strokeWidth={2} />
+                  </a>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,98 @@
+---
+/**
+ * CTA de reserva de la Consulta Virtual. Todos los CTAs de agenda de la página pasan por aquí y
+ * consumen el mismo `BookingState` (resolveBookingFlow en src/lib/virtual-consultation-page.ts):
+ * - Con agenda habilitada: lleva a #consentimiento, desde donde se continúa a HuliPractice.
+ * - Revisión local sin agenda: el botón se ve tal cual, pero desactivado y sin enlace.
+ * - Público sin agenda (próximamente o suspendido): un aviso de estado en lugar del botón.
+ * Siempre acompañado del aviso breve de urgencias. El slot opcional coloca una acción
+ * secundaria en la misma fila que el botón, con los avisos debajo de ambas.
+ */
+import type { BookingState } from '../../lib/virtual-consultation-page';
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+
+interface Props {
+  booking: BookingState;
+  label?: string;
+  /** Sobre fondos oscuros (hero, cierre) cambian los grises de apoyo. */
+  onDark?: boolean;
+  /** Centra el botón y los avisos (bloque de cierre). */
+  centered?: boolean;
+  class?: string;
+}
+
+const {
+  booking,
+  label = 'Agenda tu consulta médica virtual',
+  onDark = false,
+  centered = false,
+  class: className,
+} = Astro.props;
+const { ctaHref, external, review, preview, effectiveStatus, statusMessage } = booking;
+
+const defaultStatusMessage =
+  effectiveStatus === 'paused'
+    ? 'Por el momento no estamos programando nuevas consultas virtuales.'
+    : 'La agenda en línea de la consulta virtual estará disponible muy pronto.';
+
+const noteColor = onDark ? 'text-deep-300' : 'text-deep-500';
+---
+
+<div
+  class:list={[
+    'flex flex-col gap-2',
+    centered ? 'items-center text-center' : 'items-start',
+    className,
+  ]}
+>
+  <div class:list={['flex flex-wrap items-start gap-4', centered && 'justify-center']}>
+    {
+      ctaHref ? (
+        <a
+          href={ctaHref}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+          class="btn-primary inline-flex min-h-11 items-center justify-center gap-2 text-base"
+        >
+          {label}
+          {external && <Icon paths={PAGE_ICONS.externalLink} size={16} strokeWidth={2} />}
+          {external && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
+        </a>
+      ) : review ? (
+        <span
+          class="btn-primary inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 text-base opacity-70 shadow-none hover:bg-brand-500 hover:shadow-none"
+          aria-disabled="true"
+        >
+          {label}
+        </span>
+      ) : (
+        <p
+          class:list={[
+            'flex items-start gap-2 text-base font-medium',
+            onDark ? 'text-white' : 'text-deep-800',
+          ]}
+        >
+          <Icon paths={PAGE_ICONS.info} size={20} class="mt-0.5 shrink-0" />
+          {statusMessage || defaultStatusMessage}
+        </p>
+      )
+    }
+    <slot />
+  </div>
+  {
+    review && !ctaHref && (
+      <p class:list={['max-w-md text-xs', onDark ? 'text-brand-300' : 'text-brand-700']}>
+        {preview
+          ? 'Agenda disponible próximamente.'
+          : 'Vista de revisión: la reserva está deshabilitada en revisión (y la agenda de HuliPractice aún no está configurada); el botón no enlaza a ningún sitio.'}
+      </p>
+    )
+  }
+  {
+    (ctaHref || review) && (
+      <p class:list={['text-xs', noteColor]}>
+        La consulta virtual no sustituye los servicios de urgencias.
+      </p>
+    )
+  }
+</div>

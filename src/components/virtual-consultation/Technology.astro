@@ -1,0 +1,109 @@
+---
+/**
+ * Sección 09 — Tecnología y confidencialidad (#privacidad). El Instituto es el protagonista:
+ * HuliPractice se menciona como plataforma de apoyo, sin certificaciones ni garantías
+ * absolutas. El aviso de privacidad solo se enlaza con `legal.privacyNoticeUrl` aprobado.
+ */
+import Icon from './Icon.astro';
+import { PAGE_ICONS } from './icons';
+import PendingBadge from './PendingBadge.astro';
+
+interface Props {
+  privacyNoticeHref: string | null;
+  review: boolean;
+  preview?: boolean;
+}
+
+const { privacyNoticeHref, review, preview = false } = Astro.props;
+const isExternal = privacyNoticeHref ? !privacyNoticeHref.startsWith('/') : false;
+
+const pillars = [
+  {
+    icon: PAGE_ICONS.fileText,
+    title: 'Expediente clínico electrónico',
+    text: 'La información relevante de tu atención médica se incorpora a tu expediente clínico, permitiendo al médico autorizado consultar tus antecedentes, revisar estudios y documentar tu evolución.',
+  },
+  {
+    icon: PAGE_ICONS.video,
+    title: 'Videoconsulta privada',
+    text: 'Tu consulta se realiza mediante un enlace de acceso proporcionado al confirmar tu cita. Te recomendamos no compartir este enlace con personas ajenas a tu atención médica.',
+  },
+  {
+    icon: PAGE_ICONS.shieldCheck,
+    title: 'Protección de tu información',
+    text: 'El Instituto tiene el compromiso de proteger la confidencialidad de tu información personal y clínica, de conformidad con las disposiciones aplicables y su aviso de privacidad.',
+  },
+];
+---
+
+<section
+  id="privacidad"
+  class="section-padding scroll-mt-24 bg-deep-50 lg:scroll-mt-36"
+  aria-labelledby="vc-privacidad-title"
+>
+  <div class="container-custom">
+    <div class="mx-auto mb-14 max-w-2xl text-center">
+      <h2 id="vc-privacidad-title" class="text-3xl font-heading font-bold text-deep-900 md:text-4xl">
+        Tecnología al servicio de tu salud
+      </h2>
+      <div class="mt-4 space-y-3 leading-relaxed text-deep-600">
+        <p>
+          La atención médica virtual del Instituto se apoya en herramientas digitales que facilitan
+          la comunicación entre el médico y sus pacientes, así como la continuidad de la atención
+          médica.
+        </p>
+        <p>
+          Utilizamos HuliPractice como plataforma de apoyo para la programación de consultas, la
+          gestión del expediente clínico electrónico y la realización de videoconsultas.
+        </p>
+      </div>
+    </div>
+
+    <ul class="grid gap-x-10 gap-y-10 md:grid-cols-3">
+      {
+        pillars.map((pillar) => (
+          <li>
+            <span class="flex h-12 w-12 items-center justify-center rounded-full bg-white text-deep-600 shadow-sm">
+              <Icon paths={pillar.icon} size={22} />
+            </span>
+            <h3 class="mt-4 font-heading text-xl font-bold text-deep-900">{pillar.title}</h3>
+            <p class="mt-2 leading-relaxed text-deep-600">{pillar.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mx-auto mt-14 flex max-w-4xl flex-col gap-5 border-t border-deep-200 pt-8 md:flex-row md:items-center md:justify-between">
+      <p class="max-w-xl leading-relaxed text-deep-600">
+        Antes de proporcionar tus datos personales, podrás consultar la información relativa a su
+        tratamiento y a los mecanismos disponibles para ejercer tus derechos.
+      </p>
+      {
+        privacyNoticeHref ? (
+          <a
+            href={privacyNoticeHref}
+            {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            class="btn-outline inline-flex min-h-11 shrink-0 items-center justify-center gap-2 text-base"
+          >
+            <Icon paths={PAGE_ICONS.lock} size={16} strokeWidth={2} />
+            Consultar aviso de privacidad
+            {isExternal && <span class="sr-only"> (se abre en una pestaña nueva)</span>}
+          </a>
+        ) : (
+          review && (
+            <div class="flex shrink-0 flex-col items-start gap-2 md:items-end">
+              <span
+                class="btn-outline inline-flex min-h-11 cursor-not-allowed items-center justify-center gap-2 text-base opacity-60"
+                aria-disabled="true"
+              >
+                <Icon paths={PAGE_ICONS.lock} size={16} strokeWidth={2} />
+                Consultar aviso de privacidad
+              </span>
+              <PendingBadge label={preview ? 'Aviso de privacidad pendiente' : 'Aviso de privacidad pendiente (PRIV-001)'} />
+            </div>
+          )
+        )
+      }
+    </div>
+  </div>
+</section>

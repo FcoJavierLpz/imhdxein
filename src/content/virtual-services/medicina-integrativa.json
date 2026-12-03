@@ -1,0 +1,8 @@
+{
+  "title": "Medicina integrativa",
+  "description": "Abordaje individualizado que incorpora estrategias complementarias, cuando son apropiadas, a la atención médica convencional.",
+  "icon": "Flower2",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 5
+}

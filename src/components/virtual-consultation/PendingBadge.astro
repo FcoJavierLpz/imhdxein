@@ -1,0 +1,17 @@
+---
+/** Marca de la vista de revisión local para contenido aún no aprobado. */
+interface Props {
+  label?: string;
+  class?: string;
+}
+const { label = 'Pendiente de validación', class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex w-fit items-center rounded-full border border-dashed border-brand-600 bg-brand-50 px-2.5 py-0.5 text-xs font-medium text-brand-700',
+    className,
+  ]}
+>
+  {label}
+</span>

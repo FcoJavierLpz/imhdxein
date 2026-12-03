@@ -1,0 +1,8 @@
+{
+  "title": "Salud digestiva",
+  "description": "Valoración de síntomas y trastornos gastrointestinales, orientación clínica y seguimiento de acuerdo con las necesidades de cada paciente.",
+  "icon": "Salad",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 7
+}

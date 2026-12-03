@@ -1,0 +1,8 @@
+{
+  "title": "Medicina preventiva",
+  "description": "Identificación de factores de riesgo y orientación para prevenir enfermedades y promover hábitos saludables.",
+  "icon": "ShieldPlus",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 2
+}

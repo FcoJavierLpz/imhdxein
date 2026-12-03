@@ -1,0 +1,8 @@
+{
+  "title": "Salud cardiovascular",
+  "description": "Seguimiento médico de pacientes con enfermedades cardiovasculares estables, revisión de factores de riesgo y medidas de cuidado.",
+  "icon": "HeartPulse",
+  "relatedTherapies": [],
+  "isActive": false,
+  "orderIndex": 8
+}
